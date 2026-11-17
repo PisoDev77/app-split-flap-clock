@@ -132,6 +132,21 @@
               {{ link.label }}
             </router-link>
           </nav>
+          <!-- 만든 사람의 다른 앱 (물 한 잔은 한국에만 출시라 한국어판에서만) -->
+          <a
+            v-if="!isEn"
+            :href="MUL_HANJAN_URL"
+            class="drawer-promo"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="/img/mul-hanjan-96.png" alt="" width="40" height="40" class="drawer-promo-icon">
+            <span class="drawer-text">
+              <small>만든 사람의 다른 앱</small>
+              <span>물 한 잔</span>
+              <small>정수기 갈 때마다 톡, 오늘 종이컵 몇 잔?</small>
+            </span>
+          </a>
         </aside>
       </Transition>
 
@@ -219,6 +234,9 @@ const t = pick({
     shareDday: (name: string) => `Count down to ${name} on a flip board`, shareMessage: 'A message on a split-flap board'
   }
 })
+
+// 물 한 잔 Play 링크 (referrer로 Play 획득 보고서에서 플립에서 온 걸 봄)
+const MUL_HANJAN_URL = 'https://play.google.com/store/apps/details?id=com.piso.mulhanjan&referrer=utm_source%3Dflipclock%26utm_medium%3Dcross_promo'
 
 // 메뉴 아래 링크 (가이드·FAQ는 한국어판만 있음)
 const moreLinks = computed(() => isEn.value
@@ -660,6 +678,32 @@ onUnmounted(() => {
 .drawer-link:hover,
 .drawer-link:focus-visible {
   background: var(--color-canvas-subtle);
+}
+
+.drawer-promo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(var(--color-border-default-rgb), 0.5);
+  border-radius: 0 0 12px 12px;
+  color: var(--color-fg-default);
+  text-decoration: none;
+}
+
+.drawer-promo:hover,
+.drawer-promo:focus-visible {
+  background: var(--color-canvas-subtle);
+}
+
+.drawer-promo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
 }
 
 .drawer-slide-enter-active,
